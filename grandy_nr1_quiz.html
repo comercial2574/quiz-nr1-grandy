@@ -1,0 +1,362 @@
+
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  :root{
+    --azul:#1A4F8A;--azul-d:#0B1F3A;--azul-b:#2D6CDF;--azul-l:#E8F2FF;
+    --borda:#D8E4F0;--bg:#F4F7FC;
+    --ok:#0A7A5A;--ok-bg:#E3F5EE;--av:#8C5000;--av-bg:#FEF3E0;--er:#A01A1A;--er-bg:#FDE8E8;
+    --wa:#25D366;
+  }
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--azul-d);font-size:16px;line-height:1.5}
+
+  /* HEADER */
+  .hdr{background:var(--azul-d);padding:12px 14px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;border-radius:12px 12px 0 0}
+  .hdr-nome{font-size:13px;font-weight:700;color:#fff;letter-spacing:.06em}
+  .hdr-sub{font-size:8px;color:rgba(255,255,255,.4);letter-spacing:.1em;margin-top:1px}
+  .hdr-pill{font-size:9px;font-weight:600;color:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.15);padding:3px 9px;border-radius:20px}
+  .hdr-step{font-size:11px;color:rgba(255,255,255,.4);display:none}
+
+  /* PROG */
+  .prog{background:#fff;padding:8px 14px 10px;border-bottom:1px solid var(--borda);display:none}
+  .prog-meta{display:flex;justify-content:space-between;margin-bottom:5px}
+  .prog-lbl{font-size:11px;color:#4A6080;font-weight:500}
+  .prog-pct{font-size:11.5px;font-weight:700;color:var(--azul-b)}
+  .prog-trilho{height:3px;background:var(--borda);border-radius:2px;overflow:hidden}
+  .prog-fill{height:100%;background:linear-gradient(90deg,var(--azul),var(--azul-b));border-radius:2px;transition:width .45s ease}
+
+  /* WRAP */
+  .wrap{padding:12px 12px 40px}
+
+  /* TELAS */
+  .tela{display:none}
+  .tela.ativa{display:block;animation:up .32s ease both}
+  @keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+  /* INTRO */
+  .intro-center{text-align:center;padding:16px 0 14px}
+  .intro-marca{font-size:18px;font-weight:700;color:var(--azul-d);letter-spacing:.06em;text-transform:uppercase}
+  .intro-sub-marca{font-size:9px;color:#8099B4;letter-spacing:.1em;margin-top:2px}
+  .badge{display:inline-flex;align-items:center;gap:6px;background:var(--azul-l);color:var(--azul-b);border:1px solid #B8D0EE;font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:14px}
+  .badge-dot{width:5px;height:5px;background:var(--azul-b);border-radius:50%;animation:pi 2s ease-in-out infinite}
+  @keyframes pi{0%,100%{opacity:1}50%{opacity:.3}}
+  .titulo{font-size:clamp(22px,6vw,28px);font-weight:700;line-height:1.2;color:var(--azul-d);margin-bottom:8px}
+  .titulo em{font-style:italic;color:var(--azul-b)}
+  .linha{width:40px;height:2.5px;background:linear-gradient(90deg,var(--azul),var(--azul-b));border-radius:2px;margin:0 auto 12px}
+  .subtit{font-size:14px;font-weight:300;color:#4A6080;line-height:1.65;margin-bottom:20px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:18px}
+  .stat{background:#fff;border:1px solid var(--borda);border-radius:11px;padding:12px 6px;text-align:center}
+  .stat-n{font-size:20px;font-weight:700;color:var(--azul-d);line-height:1}
+  .stat-l{font-size:10px;color:#8099B4;margin-top:3px}
+
+  /* CARD */
+  .card{background:#fff;border:1px solid var(--borda);border-radius:14px;overflow:hidden;margin-bottom:10px}
+  .card-top{padding:11px 14px;border-bottom:1px solid var(--borda);font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#8099B4;display:flex;align-items:center;gap:7px}
+  .card-ico{width:24px;height:24px;background:var(--azul-l);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .card-body{padding:14px}
+
+  /* CAMPOS */
+  .grade{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:9px}
+  .grade1{grid-template-columns:1fr}
+  .campo{display:flex;flex-direction:column;gap:4px}
+  .campo label{font-size:11px;font-weight:600;color:#4A6080}
+  .campo input,.campo textarea{
+    font-family:inherit;font-size:16px;padding:11px 12px;
+    background:var(--bg);color:var(--azul-d);border:1.5px solid var(--borda);
+    border-radius:9px;outline:none;width:100%;-webkit-appearance:none;
+    transition:border-color .18s,box-shadow .18s;
+  }
+  .campo input:focus,.campo textarea:focus{background:#fff;border-color:var(--azul-b);box-shadow:0 0 0 2px rgba(45,108,223,.1)}
+  .campo input.err{border-color:var(--er)}
+  .campo textarea{resize:vertical;min-height:66px}
+  .msg-erro{display:none;align-items:center;gap:5px;font-size:12.5px;font-weight:500;color:var(--er);margin-top:7px}
+  .msg-erro.ver{display:flex}
+
+  /* BOTÕES */
+  .btn{width:100%;padding:14px 18px;min-height:50px;font-family:inherit;font-size:15.5px;font-weight:700;border:none;border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;letter-spacing:.01em;transition:opacity .15s,transform .1s}
+  .btn:active{transform:scale(.975)}
+  .btn-p{background:var(--azul-d);color:#fff}
+  .btn-p:hover{opacity:.9}
+  .btn-wa{background:var(--wa);color:#fff;box-shadow:0 3px 14px rgba(37,211,102,.25)}
+  .btn-wa:hover{opacity:.92}
+  .btn-v{padding:13px 16px;min-height:50px;background:#fff;color:#4A6080;border:1.5px solid var(--borda);border-radius:12px;font-family:inherit;font-size:14px;font-weight:500;cursor:pointer;display:none;align-items:center;gap:7px;transition:all .15s}
+  .btn-v:active{transform:scale(.975)}
+  .btn-v.show{display:flex}
+  .btn-sm{display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 12px;min-height:44px;background:#fff;color:#4A6080;border:1.5px solid var(--borda);border-radius:11px;font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;transition:all .15s}
+  .btn-sm:active{transform:scale(.975)}
+  .row-nav{display:flex;gap:9px;margin-top:4px}
+  .row-nav .btn{flex:1}
+  .acoes{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:10px}
+  .full{grid-column:1/-1}
+  .priv{display:flex;align-items:center;justify-content:center;gap:5px;font-size:11px;color:#8099B4;margin-top:9px;font-weight:300}
+
+  /* QUESTÃO */
+  .q-card{background:#fff;border:1px solid var(--borda);border-radius:14px;overflow:hidden;margin-bottom:10px}
+  .q-body{padding:18px 14px 16px}
+  .q-num{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--azul-b);margin-bottom:8px}
+  .q-txt{font-size:clamp(15px,4vw,18px);font-weight:700;line-height:1.35;color:var(--azul-d);margin-bottom:18px}
+  .opcoes{display:flex;flex-direction:column;gap:8px}
+  .opc{display:flex;align-items:center;gap:12px;padding:13px 14px;min-height:50px;background:var(--bg);border:1.5px solid var(--borda);border-radius:11px;cursor:pointer;font-family:inherit;font-size:14.5px;color:var(--azul-d);text-align:left;width:100%;transition:border-color .15s,background .15s}
+  .opc:active{transform:scale(.99)}
+  .opc.sel{border-color:var(--azul);background:var(--azul-l);font-weight:600}
+  .opc-c{width:19px;height:19px;flex-shrink:0;border-radius:50%;border:2px solid var(--borda);display:flex;align-items:center;justify-content:center;transition:all .15s}
+  .opc.sel .opc-c{background:var(--azul);border-color:var(--azul)}
+  .opc.sel .opc-c::after{content:'';width:7px;height:7px;background:#fff;border-radius:50%;display:block}
+  .comp{margin-top:11px}
+  .comp label{font-size:11px;font-weight:600;color:#4A6080;display:block;margin-bottom:5px}
+  .comp input{width:100%;font-family:inherit;font-size:16px;padding:11px 12px;background:var(--bg);color:var(--azul-d);border:1.5px solid var(--borda);border-radius:9px;outline:none;-webkit-appearance:none;transition:border-color .18s}
+  .comp input:focus{background:#fff;border-color:var(--azul-b)}
+
+  /* RESULTADO */
+  .banner{background:var(--azul-d);border-radius:16px;padding:24px 16px 20px;text-align:center;margin-bottom:10px;position:relative;overflow:hidden}
+  .banner::before{content:'';position:absolute;top:-50px;right:-50px;width:180px;height:180px;background:radial-gradient(circle,rgba(45,108,223,.18) 0%,transparent 65%)}
+  .r-emoji{font-size:42px;margin-bottom:12px;line-height:1;position:relative;z-index:1}
+  .r-badge{display:inline-block;padding:4px 14px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:11px;position:relative;z-index:1}
+  .bl{background:rgba(14,122,90,.18);color:#4CD4A8;border:1px solid rgba(14,122,90,.28)}
+  .bm{background:rgba(200,160,74,.15);color:#E8C76A;border:1px solid rgba(200,160,74,.28)}
+  .bh{background:rgba(220,38,38,.15);color:#F87171;border:1px solid rgba(220,38,38,.28)}
+  .r-tit{font-size:clamp(17px,4.5vw,20px);font-weight:700;color:#fff;line-height:1.3;margin-bottom:9px;position:relative;z-index:1}
+  .r-desc{font-size:13px;color:rgba(255,255,255,.6);line-height:1.65;margin-bottom:18px;font-weight:300;position:relative;z-index:1}
+  .r-score{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:11px;padding:13px 15px;position:relative;z-index:1}
+  .r-score-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .r-score-l{font-size:10px;color:rgba(255,255,255,.4);letter-spacing:.07em;text-transform:uppercase}
+  .r-score-n{font-size:24px;font-weight:700;color:#fff}
+  .r-trilho{height:5px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden}
+  .r-fill{height:100%;border-radius:3px;transition:width 1s ease}
+  .rel-grade{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:13px 14px}
+  .rel-item{background:var(--bg);border-radius:9px;padding:10px 11px}
+  .rel-lbl{font-size:9px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#8099B4;margin-bottom:3px}
+  .rel-val{font-size:12.5px;font-weight:700}
+  .vo{color:var(--ok)}.vm{color:var(--av)}.vb{color:var(--er)}.vn{color:var(--azul-d)}
+  .cta-bloco{background:var(--azul-d);border-radius:16px;padding:20px 16px;margin-bottom:10px;position:relative;overflow:hidden}
+  .cta-bloco::before{content:'';position:absolute;top:-25px;right:-25px;width:140px;height:140px;background:radial-gradient(circle,rgba(45,108,223,.12) 0%,transparent 70%)}
+  .cta-ouro{width:34px;height:2.5px;background:#C9A84C;border-radius:2px;margin-bottom:12px;position:relative;z-index:1}
+  .cta-tit{font-size:18px;font-weight:700;color:#fff;line-height:1.3;margin-bottom:7px;position:relative;z-index:1}
+  .cta-agr{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:11px 13px;font-size:12.5px;color:rgba(255,255,255,.65);line-height:1.6;margin-bottom:14px;position:relative;z-index:1}
+  .cta-desc{font-size:12.5px;color:rgba(255,255,255,.5);line-height:1.65;margin-bottom:16px;font-weight:300;position:relative;z-index:1}
+  .status{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:500;padding:9px 12px;border-radius:9px;margin-bottom:10px}
+  .st-env{background:var(--azul-l);color:var(--azul)}
+  .st-ok{background:var(--ok-bg);color:var(--ok)}
+  .rodape{text-align:center;padding:18px 0 0;border-top:1px solid var(--borda);margin-top:4px}
+  .rodape-info{font-size:10.5px;color:#8099B4;font-weight:300}
+  #toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%) translateY(12px);background:var(--azul-d);color:#fff;font-size:13px;font-weight:500;padding:9px 20px;border-radius:30px;opacity:0;transition:all .25s;z-index:999;pointer-events:none;white-space:nowrap;border:1px solid rgba(255,255,255,.1)}
+  #toast.ver{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+
+<div id="hdr" class="hdr">
+  <div>
+    <div class="hdr-nome">GRANDY</div>
+    <div class="hdr-sub">PSICOLOGIA EMPRESARIAL</div>
+  </div>
+  <div style="display:flex;align-items:center;gap:9px">
+    <span id="hstep" class="hdr-step"></span>
+    <span class="hdr-pill">NR-1 · 2025</span>
+  </div>
+</div>
+
+<div id="prog" class="prog">
+  <div class="prog-meta"><span id="plbl">Pergunta 1 de 10</span><span id="ppct" class="prog-pct">10%</span></div>
+  <div class="prog-trilho"><div id="pfill" class="prog-fill" style="width:10%"></div></div>
+</div>
+
+<div class="wrap">
+
+  <!-- INTRO -->
+  <div id="ti" class="tela ativa">
+    <div class="intro-center">
+      <div class="intro-marca">GRANDY</div>
+      <div class="intro-sub-marca">PSICOLOGIA EMPRESARIAL</div>
+    </div>
+    <div style="text-align:center;margin-bottom:5px"><span class="badge"><span class="badge-dot"></span>Diagnóstico Gratuito</span></div>
+    <h1 class="titulo" style="text-align:center">Diagnóstico<br><em>Inicial NR-1</em></h1>
+    <div class="linha"></div>
+    <p class="subtit" style="text-align:center">Responda rapidamente e descubra o nível de adequação da sua empresa.</p>
+    <div class="stats">
+      <div class="stat"><div class="stat-n">10</div><div class="stat-l">perguntas</div></div>
+      <div class="stat"><div class="stat-n">~5'</div><div class="stat-l">minutos</div></div>
+      <div class="stat"><div class="stat-n">100%</div><div class="stat-l">gratuito</div></div>
+    </div>
+    <div class="card">
+      <div class="card-top"><div class="card-ico"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="#2D6CDF" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="5" r="2.5"/><path d="M3 13c0-2.8 2.2-4.5 5-4.5s5 1.7 5 4.5"/></svg></div>Seus dados</div>
+      <div class="card-body">
+        <div class="grade" style="margin-bottom:9px">
+          <div class="campo"><label>Seu nome *</label><input id="fn" placeholder="Nome completo" autocomplete="name"></div>
+          <div class="campo"><label>Empresa *</label><input id="fe" placeholder="Nome da empresa"></div>
+          <div class="campo"><label>Cidade *</label><input id="fc" placeholder="Ex: Cuiabá – MT"></div>
+          <div class="campo"><label>WhatsApp *</label><input id="ft" type="tel" placeholder="(65) 99999-9999"></div>
+        </div>
+        <div class="grade grade1"><div class="campo"><label>E-mail *</label><input id="fem" type="email" placeholder="seu@empresa.com.br"></div></div>
+        <div class="msg-erro" id="ei"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="#A01A1A" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="6.5"/><path d="M8 5v3.5M8 11h.01"/></svg>Preencha todos os campos (*) para continuar.</div>
+      </div>
+    </div>
+    <button class="btn btn-p" onclick="iniciar()">Iniciar Diagnóstico <svg width="14" height="14" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5L11.5 9 7 13.5"/></svg></button>
+    <p class="priv"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="#8099B4" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="7" width="10" height="7" rx="2"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></svg>Dados sigilosos · Só para este diagnóstico</p>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="tq" class="tela">
+    <div class="q-card">
+      <div class="q-body">
+        <div id="qnum" class="q-num">PERGUNTA 1 / 10</div>
+        <div id="qtxt" class="q-txt"></div>
+        <div id="opts" class="opcoes"></div>
+        <div id="cbox" class="comp" style="display:none"><label id="clbl"></label><input type="number" id="cin" min="1" placeholder="Informe a quantidade"></div>
+        <div class="msg-erro" id="eq" style="margin-top:9px"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="#A01A1A" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="6.5"/><path d="M8 5v3.5M8 11h.01"/></svg>Selecione uma opção para continuar.</div>
+      </div>
+    </div>
+    <div class="row-nav">
+      <button id="bv" class="btn-v" onclick="voltar()"><svg width="13" height="13" viewBox="0 0 18 18" fill="none" stroke="#4A6080" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 13.5L6.5 9 11 4.5"/></svg>Voltar</button>
+      <button id="bp" class="btn btn-p" onclick="proximo()">Próxima <svg width="13" height="13" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5L11.5 9 7 13.5"/></svg></button>
+    </div>
+  </div>
+
+  <!-- RESULTADO -->
+  <div id="tr" class="tela">
+    <div class="banner">
+      <div class="r-emoji" id="remoji">✅</div>
+      <div id="rbadge" class="r-badge"></div>
+      <div id="rtit" class="r-tit"></div>
+      <p id="rdesc" class="r-desc"></p>
+      <div class="r-score">
+        <div class="r-score-row"><span class="r-score-l">Índice de adequação</span><span class="r-score-n" id="rpct">—</span></div>
+        <div class="r-trilho"><div class="r-fill" id="rfill" style="width:0%"></div></div>
+      </div>
+    </div>
+    <div class="status st-env" id="sts">⏳ Registrando respostas…</div>
+    <div class="card">
+      <div class="card-top"><div class="card-ico"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="#2D6CDF" stroke-width="2" stroke-linecap="round"><rect x="2" y="2" width="12" height="12" rx="2"/><path d="M5 8h6M5 5.5h3M5 10.5h4"/></svg></div>Resumo</div>
+      <div class="rel-grade" id="rgrid"></div>
+    </div>
+    <div class="cta-bloco">
+      <div class="cta-ouro"></div>
+      <div class="cta-tit">Obrigado! Suas respostas foram registradas.</div>
+      <div class="cta-agr">Nossa equipe irá analisar as informações e entrar em contato em breve com as melhores recomendações para sua empresa.</div>
+      <p class="cta-desc">A Grandy é especialista em saúde mental corporativa, gestão de riscos psicossociais e desenvolvimento de lideranças — maior empresa de DH do MT.</p>
+      <button class="btn btn-wa" onclick="abrirWA()">
+        <svg width="20" height="20" viewBox="0 0 32 32" fill="#fff"><path d="M16 2C8.27 2 2 8.27 2 16c0 2.47.68 4.78 1.85 6.76L2 30l7.47-1.82C11.34 29.35 13.62 30 16 30c7.73 0 14-6.27 14-14S23.73 2 16 2zm0 25.5c-2.18 0-4.22-.6-5.96-1.65l-.42-.25-4.44 1.07 1.09-4.33-.28-.45A11.44 11.44 0 014.5 16C4.5 9.6 9.6 4.5 16 4.5S27.5 9.6 27.5 16 22.4 27.5 16 27.5zm6.28-8.57c-.34-.17-2.03-1-2.34-1.12-.32-.11-.55-.17-.78.17-.23.34-.9 1.12-1.1 1.35-.2.22-.4.25-.73.08-.34-.17-1.44-.54-2.75-1.72-1.02-.92-1.7-2.05-1.9-2.39-.2-.34-.02-.52.15-.69.15-.15.34-.4.51-.6.17-.2.23-.34.34-.57.12-.23.06-.43-.02-.6-.09-.17-.78-1.88-1.07-2.58-.28-.67-.56-.58-.78-.59h-.67c-.23 0-.6.09-.92.43-.31.34-1.2 1.17-1.2 2.86s1.23 3.32 1.4 3.55c.17.23 2.4 3.68 5.83 5.15.81.35 1.44.56 1.93.71.81.26 1.55.22 2.14.13.65-.1 2.02-.83 2.3-1.62.28-.8.28-1.48.2-1.62-.09-.14-.32-.22-.65-.4z"/></svg>
+        Quero diagnóstico especializado
+      </button>
+    </div>
+    <div class="acoes">
+      <button class="btn-sm" onclick="compartilhar()"><svg width="13" height="13" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="14" cy="4" r="2"/><circle cx="4" cy="9" r="2"/><circle cx="14" cy="14" r="2"/><path d="M6 7.5l6-2.5M6 10.5l6 2.5"/></svg>Compartilhar</button>
+      <button class="btn-sm full" onclick="reiniciar()"><svg width="13" height="13" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a6 6 0 106-6H6M6 3L3.5 5.5M6 3l-2.5-2.5"/></svg>Refazer</button>
+    </div>
+    <div class="rodape"><div class="rodape-info">grandy.com.br · (65) 2127-2316 · @grandydh</div></div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+var WA='5565992870990';
+var Qs=[
+  {t:'Quantos CNPJs a empresa possui?',o:['1','2 a 5','Acima de 5'],s:[3,2,1],c:'Quantidade total de CNPJs',k:'cnpjs',r:'Quantidade de CNPJs'},
+  {t:'Quantos colaboradores existem no total?',o:['Até 10','11 a 50','51 a 100','101 a 300','Acima de 300'],s:[3,3,2,2,1],c:'Quantidade total de colaboradores',k:'colab',r:'Colaboradores'},
+  {t:'A empresa possui PGR implantado?',o:['Sim','Não','Em implantação'],s:[3,0,1],k:'pgr',r:'PGR implantado'},
+  {t:'Existem treinamentos periódicos de SST?',o:['Sim','Não','Parcialmente'],s:[3,0,1],k:'treino',r:'Treinamentos SST'},
+  {t:'A empresa já realiza ações voltadas à saúde mental?',o:['Sim','Não','Em desenvolvimento'],s:[3,0,1],k:'mental',r:'Ações de saúde mental'},
+  {t:'Existem registros de afastamentos emocionais?',o:['Sim','Não','Parcialmente'],s:[3,0,1],k:'afast',r:'Afastamentos emocionais'},
+  {t:'Os gestores recebem orientação sobre riscos psicossociais?',o:['Sim','Não'],s:[3,0],k:'gest',r:'Orientação aos gestores'},
+  {t:'Existe canal de acolhimento ou escuta interna?',o:['Sim','Não','Em implantação'],s:[3,0,1],k:'canal',r:'Canal de acolhimento'},
+  {t:'A empresa já avaliou riscos psicossociais?',o:['Sim','Não','Em andamento'],s:[3,0,1],k:'psico',r:'Avaliação psicossocial'},
+  {t:'Gostaria de receber um diagnóstico especializado da Grandy?',o:['Sim, com certeza!','Não','Quero mais informações'],s:[3,0,2],k:'int',r:'Interesse em suporte'}
+];
+var LBLS={pgr:'PGR',treino:'Treinamentos SST',mental:'Saúde mental',afast:'Afastamentos',gest:'Orientação gestores',canal:'Canal acolhimento',psico:'Riscos psicossociais',int:'Interesse'};
+
+var cur=0,res={},comp={},lead={};
+
+function tela(id){
+  document.querySelectorAll('.tela').forEach(function(t){t.classList.remove('ativa')});
+  document.getElementById(id).classList.add('ativa');
+}
+
+function iniciar(){
+  var ids=['fn','fe','fc','ft','fem'];
+  var ok=true;
+  ids.forEach(function(id){var el=document.getElementById(id);if(!el.value.trim()){el.classList.add('err');ok=false;}else el.classList.remove('err');});
+  document.getElementById('ei').classList.toggle('ver',!ok);
+  if(!ok)return;
+  lead={nome:document.getElementById('fn').value.trim(),emp:document.getElementById('fe').value.trim(),cid:document.getElementById('fc').value.trim(),tel:document.getElementById('ft').value.trim(),email:document.getElementById('fem').value.trim()};
+  cur=0;res={};comp={};
+  renderQ();
+  document.getElementById('prog').style.display='block';
+  tela('tq');
+}
+
+function renderQ(){
+  var q=Qs[cur],n=Qs.length,pct=Math.round(((cur+1)/n)*100);
+  document.getElementById('plbl').textContent='Pergunta '+(cur+1)+' de '+n;
+  document.getElementById('ppct').textContent=pct+'%';
+  document.getElementById('pfill').style.width=pct+'%';
+  var hs=document.getElementById('hstep');hs.textContent=(cur+1)+'/'+n;hs.style.display='block';
+  document.getElementById('qnum').textContent='PERGUNTA '+(cur+1)+' / '+n;
+  document.getElementById('qtxt').textContent=q.t;
+  document.getElementById('eq').classList.remove('ver');
+  var bv=document.getElementById('bv');bv.classList.toggle('show',cur>0);
+  var bp=document.getElementById('bp');
+  bp.innerHTML=cur===n-1?'Ver resultado <svg width="13" height="13" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h8M9 5l4 4-4 4"/></svg>':'Próxima <svg width="13" height="13" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5L11.5 9 7 13.5"/></svg>';
+  var ol=document.getElementById('opts');ol.innerHTML='';
+  q.o.forEach(function(opt,i){
+    var b=document.createElement('button');
+    b.className='opc'+(res[cur]===i?' sel':'');
+    b.innerHTML='<span class="opc-c"></span><span>'+opt+'</span>';
+    b.onclick=function(){res[cur]=i;document.querySelectorAll('.opc').forEach(function(x,j){x.classList.toggle('sel',j===i)});document.getElementById('eq').classList.remove('ver');};
+    ol.appendChild(b);
+  });
+  var cb=document.getElementById('cbox');
+  if(q.c){cb.style.display='block';document.getElementById('clbl').textContent=q.c;document.getElementById('cin').value=comp[cur]||'';}
+  else cb.style.display='none';
+}
+
+function proximo(){
+  if(res[cur]===undefined){document.getElementById('eq').classList.add('ver');return;}
+  if(Qs[cur].c){var v=document.getElementById('cin').value;if(v)comp[cur]=v;}
+  if(cur<Qs.length-1){cur++;renderQ();}else resultado();
+}
+
+function voltar(){if(cur>0){cur--;renderQ();}}
+
+function resultado(){
+  var pts=0,mx=0;
+  Qs.forEach(function(q,i){mx+=Math.max.apply(null,q.s);if(res[i]!==undefined)pts+=q.s[res[i]];});
+  var pct=Math.round((pts/mx)*100);
+  var em,bc,bt,tit,desc,cor;
+  if(pct>=70){em='✅';bc='bl';bt='BAIXO RISCO';tit='Boa aderência à NR-1';desc='Sua empresa demonstra práticas consistentes. Recomendamos revisão periódica para manter a conformidade.';cor='#4CD4A8';}
+  else if(pct>=40){em='⚠️';bc='bm';bt='ATENÇÃO';tit='Adequação parcial identificada';desc='Existem gaps relevantes nos processos. Um plano de ação estruturado para adequação à NR-1 é recomendável.';cor='#E8C76A';}
+  else{em='🔴';bc='bh';bt='ADEQUAÇÃO URGENTE';tit='Alta exposição a riscos';desc='A empresa apresenta lacunas críticas na NR-1. Riscos legais e operacionais significativos identificados.';cor='#F87171';}
+  document.getElementById('remoji').textContent=em;
+  var rb=document.getElementById('rbadge');rb.textContent=bt;rb.className='r-badge '+bc;
+  document.getElementById('rtit').textContent=tit;
+  document.getElementById('rdesc').textContent=desc;
+  document.getElementById('rpct').textContent=pct+'%';
+  document.getElementById('rfill').style.background=cor;
+  var g=document.getElementById('rgrid');g.innerHTML='';
+  function add(l,v,c){var d=document.createElement('div');d.className='rel-item';d.innerHTML='<div class="rel-lbl">'+l+'</div><div class="rel-val '+c+'">'+v+'</div>';g.appendChild(d);}
+  add('Nome',lead.nome,'vn');add('Empresa',lead.emp,'vn');add('Cidade',lead.cid,'vn');add('WhatsApp',lead.tel,'vn');
+  Object.keys(LBLS).forEach(function(k){
+    var qi=Qs.findIndex(function(q){return q.k===k;});if(qi<0)return;
+    var a=res[qi],txt=a!==undefined?Qs[qi].o[a]:'—',s=a!==undefined?Qs[qi].s[a]:0,mx2=Math.max.apply(null,Qs[qi].s);
+    add(LBLS[k],txt,s===mx2?'vo':s===0?'vb':'vm');
+  });
+  document.getElementById('prog').style.display='none';
+  document.getElementById('hstep').style.display='none';
+  tela('tr');
+  setTimeout(function(){document.getElementById('rfill').style.width=pct+'%';},200);
+  setTimeout(function(){var s=document.getElementById('sts');s.className='status st-ok';s.textContent='✅ Respostas registradas com sucesso!';},1200);
+}
+
+function montarMsg(){
+  var linhas=Qs.map(function(q,i){var a=res[i];var r=a!==undefined?q.o[a]:'—';var c=comp[i]?' ('+comp[i]+')':'';return'• '+q.r+': '+r+c;});
+  return'Olá, sou '+lead.nome+'. Acabei de finalizar o Diagnóstico NR-1 da empresa *'+lead.emp+'*, localizada em '+lead.cid+'.\n\nSegue minhas respostas:\n• Telefone: '+lead.tel+'\n• E-mail: '+lead.email+'\n'+linhas.join('\n')+'\n\nGostaria de receber um diagnóstico especializado da Grandy.';
+}
+
+function abrirWA(){window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(montarMsg()),'_blank');}
+
+function compartilhar(){
+  var txt='Faça o Diagnóstico NR-1 gratuito da Grandy Psicologia Empresarial! '+window.location.href;
+  if(navigator.share)navigator.share({title:'Diagnóstico NR-1 · Grandy',text:txt,url:window.location.href}).catch(function(){});
+  else window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
+}
+
+function reiniciar(){cur=0;res={};comp={};document.getElementById('hstep').style.display='none';document.getElementById('prog').style.display='none';tela('ti');}
+
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('ver');setTimeout(function(){t.classList.remove('ver');},2500);}
+</script>
